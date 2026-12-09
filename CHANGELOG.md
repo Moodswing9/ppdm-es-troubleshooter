@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.1] — 2026-12-09
+### Security
+- Every value written into the page with `innerHTML` is now escaped by one shared `escapeHtml()` (`& < > " '`). The old helper did not escape quotes, so text from an AI diagnosis inside `data-cmd="..."` could break out of the attribute (CodeQL `js/incomplete-html-attribute-sanitization`). An API error body shown in the AI error path is escaped too
+- AI `actions` must be an array
+- Workflows declare read-only token permissions
+
+### Fixed
+- Text from `data.js` is escaped, so `GET /<index>/_mapping` displays correctly
+
+### Changed
+- `@playwright/test` 1.65.0 → 1.65.2 (tests only). New Playwright regression tests cover a hostile AI response, a hostile API error and literal angle brackets
+
 ## [1.5.0] — 2026-11-10
 ### Changed
 - AI Diagnose moves to **Claude Haiku 5.5** (`claude-haiku-5-5`) with thinking off and `medium` effort, in the browser app and in `/es-diagnose` and `/ppdm-check`. Measured on an Elasticsearch flood-stage watermark incident: $0.0006 per diagnosis vs $0.0035 on Haiku 4.5 (about 6x cheaper), slightly faster, and a more specific diagnosis
