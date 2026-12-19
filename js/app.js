@@ -346,7 +346,7 @@ function clearLogs() {
   addLog('Log viewer cleared.', 'info');
 }
 
-/* ── AI Diagnose — Claude Haiku 4.5 ──────────────────────── */
+/* ── AI Diagnose — Claude Haiku 5.5 ──────────────────────── */
 
 function toggleAiPanel() {
   const panel = $('aiDiagnosePanel');
@@ -449,7 +449,7 @@ async function callClaudeAPI(prompt, apiKey) {
     }
     return parseDiagnosisResponse(await resp.json());
   } catch (err) {
-    if (err.name === 'AbortError') throw new Error('Request timed out after 30 seconds.');
+    if (err.name === 'AbortError') throw new Error('Request timed out after 30 seconds.', { cause: err });
     throw err;
   } finally {
     clearTimeout(timeoutId);
@@ -527,7 +527,7 @@ async function runAiDiagnose() {
     const piiCount = (rawInput.match(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g) || []).length
                    + (rawInput.match(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/gi) || []).length;
 
-    addLog('AI Diagnose: calling Claude Haiku 4.5 for analysis…', 'info');
+    addLog('AI Diagnose: calling Claude Haiku 5.5 for analysis…', 'info');
     const diag = await callClaudeAPI(redacted, apiKey);
 
     $('aiOutputBody').innerHTML = _renderDiagnosisCards(diag);
