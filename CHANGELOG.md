@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.2] — 2026-12-19
+### Fixed
+- The AI Diagnose card and activity log said "Claude Haiku 4.5"; they now say Claude Haiku 5.5, the model actually used since 1.5.0
+- A timed-out AI request keeps the original error as its `cause`
+
+### Added
+- ESLint (`npm run lint`) runs in CI before the Playwright tests
+- `SECURITY.md`: report vulnerabilities privately through GitHub
+
+### Changed
+- GitHub Actions are pinned to commit SHAs (Dependabot keeps them updated)
+
 ## [1.5.1] — 2026-12-09
 ### Security
 - Every value written into the page with `innerHTML` is now escaped by one shared `escapeHtml()` (`& < > " '`). The old helper did not escape quotes, so text from an AI diagnosis inside `data-cmd="..."` could break out of the attribute (CodeQL `js/incomplete-html-attribute-sanitization`). An API error body shown in the AI error path is escaped too

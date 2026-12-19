@@ -1,6 +1,6 @@
 {
   "name": "ppdm-es-troubleshooter",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "private": true,
   "description": "Interactive diagnostic dashboard for PowerProtect Data Manager Elasticsearch access errors",
   "scripts": {
@@ -8,10 +8,14 @@
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "lint": "eslint ."
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "http-server": "^14.1.1"
   }
 }
